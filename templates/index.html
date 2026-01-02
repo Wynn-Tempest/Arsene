@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafetería Arsène Lupin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- CABECERA ELEGANTE - SIN CONTADOR -->
+    <div class="hero-header">
+        <div class="hero-overlay">
+            <div class="container">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-mask"></i>
+                    </div>
+                    <h1 class="titulo-principal">Cafetería <span class="highlight">Arsène Lupin</span></h1>
+                    <p class="subtitulo-hero">"El caballero ladrón de sabores exquisitos"</p>
+                </div>
+                <!-- CONTADOR ELIMINADO -->
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVEGACIÓN STICKY POR CATEGORÍAS -->
+    <nav class="categoria-nav" id="navCategorias">
+        <div class="container">
+            <div class="nav-inner">
+                <a href="#inicio" class="nav-item active" data-categoria="todas">
+                    <i class="fas fa-gem"></i>
+                    <span>Todos los Tesoros</span>
+                </a>
+
+                {% for categoria in productos_por_categoria.keys() %}
+                <a href="#{{ categoria|lower|replace(' ', '-') }}"
+                   class="nav-item"
+                   data-categoria="{{ categoria|lower|replace(' ', '-') }}">
+                    {% if 'bebidas' in categoria|lower %}
+                    <i class="fas fa-mug-hot"></i>
+                    {% elif 'repostería' in categoria|lower %}
+                    <i class="fas fa-cookie-bite"></i>
+                    {% elif 'place' in categoria|lower %}
+                    <i class="fas fa-question-circle"></i>
+                    {% else %}
+                    <i class="fas fa-box"></i>
+                    {% endif %}
+                    <span>{{ categoria }}</span>
+                </a>
+                {% endfor %}
+
+                <div class="nav-indicator" id="navIndicator"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container main-content">
+        <!-- SECCIÓN DE BEBIDAS CALIENTES -->
+        {% if 'Bebidas Calientes' in productos_por_categoria %}
+        <section id="bebidas-calientes" class="categoria-seccion">
+            <div class="seccion-header">
+                <div class="seccion-icono">
+                    <i class="fas fa-mug-hot"></i>
+                </div>
+                <div class="seccion-titulo">
+                    <h2>Bebidas Calientes</h2>
+                    <p class="seccion-descripcion">Elixires reconfortantes robados de las mejores tradiciones</p>
+                </div>
+            </div>
+
+            <div class="productos-grid">
+                {% for producto in productos_por_categoria['Bebidas Calientes'] %}
+                <div class="producto-card" data-categoria="bebidas-calientes">
+                    <div class="producto-header">
+                        <div class="producto-badge">
+                            <i class="fas fa-fire"></i> Caliente
+                        </div>
+                        <span class="producto-id">#{{ producto.id }}</span>
+                    </div>
+
+                    <div class="producto-cuerpo">
+                        <h3 class="producto-nombre">{{ producto.nombre }}</h3>
+                        <p class="producto-descripcion">{{ producto.descripcion }}</p>
+
+                        <div class="producto-detalles">
+                            <div class="detalle-item">
+                                <i class="fas fa-leaf"></i>
+                                <span>Tradicional</span>
+                            </div>
+                            <div class="detalle-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Preparado al momento</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="producto-footer">
+                        <div class="precio-container">
+                            <span class="precio-etiqueta">Valor:</span>
+                            <span class="precio">${{ producto.precio|int }} MXN</span>
+                        </div>
+                        <button class="btn-pedir">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span>Adquirir Tesoro</span>
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- SECCIÓN DE REPOSTERÍA -->
+        {% if 'Repostería' in productos_por_categoria %}
+        <section id="repostería" class="categoria-seccion">
+            <div class="seccion-header">
+                <div class="seccion-icono">
+                    <i class="fas fa-cookie-bite"></i>
+                </div>
+                <div class="seccion-titulo">
+                    <h2>Repostería</h2>
+                    <p class="seccion-descripcion">Dulces tesoros dignos de la más fina nobleza</p>
+                </div>
+            </div>
+
+            <div class="productos-grid">
+                {% for producto in productos_por_categoria['Repostería'] %}
+                <div class="producto-card" data-categoria="repostería">
+                    <div class="producto-header">
+                        <div class="producto-badge premium">
+                            <i class="fas fa-crown"></i> Premium
+                        </div>
+                        <span class="producto-id">#{{ producto.id }}</span>
+                    </div>
+
+                    <div class="producto-cuerpo">
+                        <h3 class="producto-nombre">{{ producto.nombre }}</h3>
+                        <p class="producto-descripcion">{{ producto.descripcion }}</p>
+
+                        <div class="producto-detalles">
+                            <div class="detalle-item">
+                                <i class="fas fa-star"></i>
+                                <span>Artesanal</span>
+                            </div>
+                            <div class="detalle-item">
+                                <i class="fas fa-wheat-alt"></i>
+                                <span>Ingredientes selectos</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="producto-footer">
+                        <div class="precio-container">
+                            <span class="precio-etiqueta">Valor:</span>
+                            <span class="precio">${{ producto.precio|int }} MXN</span>
+                        </div>
+                        <button class="btn-pedir">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span>Adquirir Tesoro</span>
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- SECCIÓN PARA OTRAS CATEGORÍAS -->
+        {% for categoria, productos_lista in productos_por_categoria.items() %}
+            {% if categoria not in ['Bebidas Calientes', 'Repostería'] %}
+            <section id="{{ categoria|lower|replace(' ', '-') }}" class="categoria-seccion">
+                <div class="seccion-header">
+                    <div class="seccion-icono">
+                        {% if 'place' in categoria|lower %}
+                        <i class="fas fa-question-circle"></i>
+                        {% else %}
+                        <i class="fas fa-gem"></i>
+                        {% endif %}
+                    </div>
+                    <div class="seccion-titulo">
+                        <h2>{{ categoria }}</h2>
+                        <p class="seccion-descripcion">Colección especial del caballero ladrón</p>
+                    </div>
+                </div>
+
+                <div class="productos-grid">
+                    {% for producto in productos_lista %}
+                    <div class="producto-card" data-categoria="{{ categoria|lower|replace(' ', '-') }}">
+                        <div class="producto-header">
+                            <div class="producto-badge especial">
+                                {% if 'place' in categoria|lower %}
+                                <i class="fas fa-hourglass-half"></i> Próximamente
+                                {% else %}
+                                <i class="fas fa-magic"></i> Especial
+                                {% endif %}
+                            </div>
+                            <span class="producto-id">#{{ producto.id }}</span>
+                        </div>
+
+                        <div class="producto-cuerpo">
+                            <h3 class="producto-nombre">{{ producto.nombre }}</h3>
+                            <p class="producto-descripcion">{{ producto.descripcion }}</p>
+                        </div>
+
+                        <div class="producto-footer">
+                            <div class="precio-container">
+                                <span class="precio-etiqueta">Valor:</span>
+                                <span class="precio">
+                                    {% if producto.precio > 0 %}
+                                    ${{ producto.precio|int }} MXN
+                                    {% else %}
+                                    Por definir
+                                    {% endif %}
+                                </span>
+                            </div>
+                            <button class="btn-pedir" {% if producto.precio == 0.00 %}disabled{% endif %}>
+                                <i class="fas fa-shopping-bag"></i>
+                                <span>
+                                    {% if producto.precio > 0 %}
+                                    Adquirir Tesoro
+                                    {% else %}
+                                    Próximamente
+                                    {% endif %}
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+        {% endfor %}
+
+        <!-- TESTIMONIOS O FRASES -->
+        <section class="testimonios">
+            <div class="testimonio-card">
+                <div class="testimonio-icono">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <blockquote class="testimonio-texto">
+                    "Un verdadero caballero ladrón no roba, solo toma prestado el placer momentáneo de un buen café y un dulce exquisito."
+                </blockquote>
+                <div class="testimonio-autor">
+                    <div class="autor-firma">
+                        <i class="fas fa-feather-alt"></i>
+                        <span>Arsène Lupin</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER ELEGANTE -->
+    <footer class="footer-lupin">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-mask"></i>
+                        <h3>Cafetería Arsène Lupin</h3>
+                    </div>
+                    <p class="footer-descripcion">
+                        Donde cada sorbo y bocado es un misterio por descubrir,
+                        un tesoro por apropiar, un placer por robar... elegantemente.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Nuestros Tesoros</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-mug-hot"></i> Bebidas Calientes</li>
+                        <li><i class="fas fa-cookie-bite"></i> Repostería Fina</li>
+                        <li><i class="fas fa-hourglass-half"></i> Próximamente</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>El Arte del Robo Elegante</h4>
+                    <div class="footer-info">
+                        <p><i class="fas fa-clock"></i> Siempre abierto para aventureros</p>
+                        <p><i class="fas fa-map-marker-alt"></i> En el corazón de cada amante del buen café</p>
+                        <p><i class="fas fa-coins"></i> Precios en Pesos Mexicanos (MXN)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2024 Cafetería Arsène Lupin. Todo el placer es prestado, nunca robado.</p>
+                <div class="footer-signature">
+                    <i class="fas fa-hat-cowboy"></i>
+                    <span>Un establecimiento del Caballero Ladrón</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // NAVEGACIÓN STICKY - DESPLAZAMIENTO POR TOQUES
+        const navCategorias = document.getElementById('navCategorias');
+        const navIndicator = document.getElementById('navIndicator');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        // Función para actualizar indicador de navegación
+        function updateNavIndicator() {
+            const activeItem = document.querySelector('.nav-item.active');
+            if (activeItem && navIndicator) {
+                const itemRect = activeItem.getBoundingClientRect();
+                const navRect = navCategorias.getBoundingClientRect();
+
+                navIndicator.style.width = `${itemRect.width}px`;
+                navIndicator.style.transform = `translateX(${itemRect.left - navRect.left}px)`;
+            }
+        }
+
+        // Función para desplazar suavemente a una sección
+        function scrollToSection(sectionId) {
+            if (sectionId === 'inicio') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
+            const section = document.getElementById(sectionId);
+            if (section) {
+                const navHeight = navCategorias.offsetHeight;
+                const sectionPosition = section.offsetTop - navHeight - 20;
+
+                window.scrollTo({
+                    top: sectionPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Manejar clics en items de navegación
+        navItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Remover clase active de todos
+                navItems.forEach(i => i.classList.remove('active'));
+
+                // Agregar active al clickeado
+                this.classList.add('active');
+
+                // Actualizar indicador
+                updateNavIndicator();
+
+                // Obtener ID de sección y desplazar
+                const targetId = this.getAttribute('href').substring(1);
+                scrollToSection(targetId);
+            });
+
+            // Feedback táctil para móviles
+            item.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.95)';
+            });
+
+            item.addEventListener('touchend', function() {
+                this.style.transform = '';
+            });
+        });
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            // Mostrar/ocultar botón scroll top
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('visible');
+                navCategorias.classList.add('scrolled');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+                navCategorias.classList.remove('scrolled');
+            }
+
+            // Actualizar navegación activa basada en scroll
+            const sections = document.querySelectorAll('.categoria-seccion');
+            let currentSection = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - navCategorias.offsetHeight - 100;
+                const sectionHeight = section.clientHeight;
+
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    currentSection = section.id;
+                }
+            });
+
+            if (currentSection) {
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                    const href = item.getAttribute('href').substring(1);
+                    if (href === currentSection) {
+                        item.classList.add('active');
+                    }
+                });
+                updateNavIndicator();
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Inicializar indicador
+        document.addEventListener('DOMContentLoaded', updateNavIndicator);
+
+        // Simular acción de "Adquirir Tesoro" (SIN HOVER EN PRODUCTOS)
+        const pedirButtons = document.querySelectorAll('.btn-pedir:not(:disabled)');
+        pedirButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const productName = this.closest('.producto-card').querySelector('.producto-nombre').textContent;
+                const originalText = this.innerHTML;
+
+                this.innerHTML = `<i class="fas fa-check"></i><span>Tesoro Adquirido</span>`;
+                this.classList.add('success');
+
+                // Feedback visual sin hover
+                const card = this.closest('.producto-card');
+                card.style.borderColor = '#046307';
+                card.style.boxShadow = '0 0 20px rgba(4, 99, 7, 0.3)';
+
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.classList.remove('success');
+                    card.style.borderColor = '';
+                    card.style.boxShadow = '';
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>

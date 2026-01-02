@@ -1,0 +1,797 @@
+/* ===== VARIABLES DE COLOR - PALETA MISTERIOSA ===== */
+:root {
+    /* Colores principales - Tema Arsène Lupin */
+    --misterio-oscuro: #1A0F0A;      /* Fondo principal - Café muy oscuro */
+    --cafe-noble: #2C1810;          /* Fondo secciones - Café noble */
+    --papiro: #EFE5D8;              /* Fondo tarjetas - Papiro antiguo */
+    --oro-ladron: #D4AF37;          /* Dorado elegante - Acentos */
+    --vino-tinto: #8B0000;          /* Vino tinto - Elementos especiales */
+    --esmeralda: #046307;           /* Verde esmeralda - Precios */
+    --pergamino: #F5F0E6;           /* Texto claro - Pergamino */
+    --sombra-suave: rgba(26, 15, 10, 0.3);
+
+    /* Fuentes elegantes */
+    --fuente-titulo: 'Cinzel', serif;
+    --fuente-texto: 'Raleway', sans-serif;
+}
+
+/* ===== RESET Y CONFIGURACIÓN GENERAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: var(--fuente-texto);
+    background-color: var(--misterio-oscuro);
+    color: var(--pergamino);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== CABECERA HERO - SIN CONTADOR ===== */
+.hero-header {
+    background: linear-gradient(rgba(26, 15, 10, 0.9), rgba(44, 24, 16, 0.8)),
+                url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200') center/cover no-repeat;
+    min-height: 60vh; /* Reducida porque no hay contador */
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 50%, transparent 10%, var(--misterio-oscuro) 70%);
+}
+
+.hero-overlay {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 40px 0; /* Padding reducido */
+}
+
+.logo-container {
+    text-align: center;
+    margin-bottom: 30px; /* Margin reducido */
+    animation: fadeInDown 1s ease;
+}
+
+.logo-icon {
+    font-size: 4rem;
+    color: var(--oro-ladron);
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.titulo-principal {
+    font-family: var(--fuente-titulo);
+    font-size: 3.5rem; /* Tamaño ajustado */
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.titulo-principal .highlight {
+    color: var(--oro-ladron);
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.subtitulo-hero {
+    font-size: 1.3rem;
+    font-style: italic;
+    opacity: 0.9;
+    margin-top: 10px;
+    color: var(--papiro);
+}
+
+/* ===== CONTADOR DE PRODUCTOS ELIMINADO ===== */
+/* Se removieron todas las reglas relacionadas con .contador-productos */
+
+/* ===== NAVEGACIÓN STICKY ===== */
+.categoria-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(44, 24, 16, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--oro-ladron);
+    transition: all 0.3s ease;
+}
+
+.categoria-nav.scrolled {
+    background: rgba(26, 15, 10, 0.98);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.nav-inner {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    padding: 15px 0;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 25px;
+    color: var(--papiro);
+    text-decoration: none;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+    user-select: none;
+}
+
+.nav-item i {
+    font-size: 1.2rem;
+}
+
+.nav-item:hover {
+    color: var(--oro-ladron);
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.nav-item:active {
+    transform: scale(0.98);
+}
+
+.nav-item.active {
+    color: var(--misterio-oscuro);
+    background: var(--oro-ladron);
+    font-weight: 600;
+}
+
+.nav-indicator {
+    position: absolute;
+    bottom: 15px;
+    height: 100%;
+    background: var(--oro-ladron);
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    z-index: 0;
+    opacity: 0.2;
+}
+
+/* ===== CONTENIDO PRINCIPAL ===== */
+.main-content {
+    padding: 40px 0; /* Padding reducido */
+}
+
+/* ===== SECCIONES DE CATEGORÍA ===== */
+.categoria-seccion {
+    margin-bottom: 60px; /* Margin reducido */
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.categoria-seccion:nth-child(1) { animation-delay: 0.1s; }
+.categoria-seccion:nth-child(2) { animation-delay: 0.2s; }
+.categoria-seccion:nth-child(3) { animation-delay: 0.3s; }
+
+.seccion-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px; /* Margin reducido */
+    padding-bottom: 15px; /* Padding reducido */
+    border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+}
+
+.seccion-icono {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--oro-ladron), #FFD700);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--misterio-oscuro);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+}
+
+.seccion-titulo h2 {
+    font-family: var(--fuente-titulo);
+    font-size: 2.2rem; /* Tamaño ajustado */
+    color: var(--oro-ladron);
+    margin-bottom: 5px;
+}
+
+.seccion-descripcion {
+    color: var(--papiro);
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+/* ===== GRID DE PRODUCTOS ===== */
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px; /* Gap reducido */
+    margin-top: 25px;
+}
+
+/* ===== TARJETAS DE PRODUCTO - SIN HOVER ===== */
+.producto-card {
+    background: var(--papiro);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: none; /* ELIMINADO: all 0.4s ease */
+    box-shadow: 0 5px 15px var(--sombra-suave);
+    border: 2px solid transparent;
+    position: relative;
+}
+
+/* ELIMINADO: Efecto hover en tarjetas */
+/*
+.producto-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--oro-ladron), var(--vino-tinto), var(--esmeralda));
+    border-radius: 22px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.producto-card:hover::before {
+    opacity: 1;
+}
+
+.producto-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--oro-ladron);
+    box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+}
+*/
+
+.producto-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(90deg, var(--cafe-noble), var(--misterio-oscuro));
+}
+
+.producto-badge {
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.producto-badge i {
+    font-size: 1rem;
+}
+
+.producto-badge.premium {
+    background: linear-gradient(135deg, var(--oro-ladron), #FFD700);
+    color: var(--misterio-oscuro);
+}
+
+.producto-badge.especial {
+    background: linear-gradient(135deg, var(--vino-tinto), #B22222);
+    color: white;
+}
+
+.producto-id {
+    color: var(--oro-ladron);
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+}
+
+.producto-cuerpo {
+    padding: 20px; /* Padding reducido */
+}
+
+.producto-nombre {
+    font-family: var(--fuente-titulo);
+    font-size: 1.6rem; /* Tamaño ajustado */
+    color: var(--misterio-oscuro);
+    margin-bottom: 12px; /* Margin reducido */
+    line-height: 1.3;
+}
+
+.producto-descripcion {
+    color: #666;
+    margin-bottom: 15px; /* Margin reducido */
+    font-size: 0.95rem; /* Tamaño ajustado */
+    line-height: 1.5;
+}
+
+.producto-detalles {
+    display: flex;
+    gap: 12px; /* Gap reducido */
+    flex-wrap: wrap;
+    margin-top: 15px; /* Margin reducido */
+}
+
+.detalle-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem; /* Tamaño ajustado */
+    color: var(--esmeralda);
+    background: rgba(4, 99, 7, 0.1);
+    padding: 6px 12px; /* Padding reducido */
+    border-radius: 12px; /* Border-radius reducido */
+}
+
+.detalle-item i {
+    font-size: 0.85rem;
+}
+
+.producto-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px; /* Padding reducido */
+    background: rgba(44, 24, 16, 0.05);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.precio-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.precio-etiqueta {
+    font-size: 0.85rem; /* Tamaño ajustado */
+    color: #666;
+    margin-bottom: 3px; /* Margin reducido */
+}
+
+.precio {
+    font-size: 1.8rem; /* Tamaño ajustado */
+    font-weight: 700;
+    color: var(--esmeralda);
+    font-family: 'Cinzel', serif;
+}
+
+.btn-pedir {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Gap reducido */
+    padding: 12px 24px; /* Padding reducido */
+    background: linear-gradient(135deg, var(--misterio-oscuro), var(--cafe-noble));
+    color: white;
+    border: none;
+    border-radius: 12px; /* Border-radius reducido */
+    font-size: 0.95rem; /* Tamaño ajustado */
+    font-weight: 600;
+    cursor: pointer;
+    transition: none; /* ELIMINADO: all 0.3s ease */
+    box-shadow: 0 3px 10px rgba(44, 24, 16, 0.2);
+}
+
+/* ELIMINADO: Efecto hover en botones */
+/*
+.btn-pedir:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(44, 24, 16, 0.3);
+    background: linear-gradient(135deg, var(--cafe-noble), var(--misterio-oscuro));
+}
+*/
+
+.btn-pedir:active {
+    transform: scale(0.98);
+}
+
+.btn-pedir.success {
+    background: linear-gradient(135deg, var(--esmeralda), #0A8C0A);
+}
+
+.btn-pedir:disabled {
+    background: linear-gradient(135deg, #666, #888);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.btn-pedir i {
+    font-size: 1.1rem; /* Tamaño ajustado */
+}
+
+/* ===== TESTIMONIOS ===== */
+.testimonios {
+    margin: 60px 0; /* Margin reducido */
+    padding: 30px; /* Padding reducido */
+    background: linear-gradient(135deg, rgba(44, 24, 16, 0.8), rgba(26, 15, 10, 0.9));
+    border-radius: 20px; /* Border-radius reducido */
+    border: 2px solid var(--oro-ladron);
+    position: relative;
+    overflow: hidden;
+}
+
+.testimonios::before {
+    content: '⚜️';
+    position: absolute;
+    font-size: 8rem; /* Tamaño reducido */
+    opacity: 0.05;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.testimonio-card {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.testimonio-icono {
+    font-size: 2.5rem; /* Tamaño ajustado */
+    color: var(--oro-ladron);
+    margin-bottom: 15px; /* Margin reducido */
+}
+
+.testimonio-texto {
+    font-size: 1.3rem; /* Tamaño ajustado */
+    font-style: italic;
+    color: var(--papiro);
+    line-height: 1.6;
+    margin-bottom: 20px; /* Margin reducido */
+    quotes: "«" "»" "‹" "›";
+}
+
+.testimonio-texto::before {
+    content: open-quote;
+    color: var(--oro-ladron);
+    font-size: 1.8rem; /* Tamaño ajustado */
+    vertical-align: bottom;
+}
+
+.testimonio-texto::after {
+    content: close-quote;
+    color: var(--oro-ladron);
+    font-size: 1.8rem; /* Tamaño ajustado */
+    vertical-align: top;
+}
+
+.testimonio-autor {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px; /* Gap reducido */
+    padding: 12px 24px; /* Padding reducido */
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 25px; /* Border-radius reducido */
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.autor-firma {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Gap reducido */
+}
+
+.autor-firma i {
+    color: var(--oro-ladron);
+    font-size: 1.3rem; /* Tamaño ajustado */
+}
+
+.autor-firma span {
+    font-family: var(--fuente-titulo);
+    font-size: 1.1rem; /* Tamaño ajustado */
+    color: var(--oro-ladron);
+}
+
+/* ===== FOOTER ===== */
+.footer-lupin {
+    background: linear-gradient(180deg, var(--misterio-oscuro), #000);
+    padding: 40px 0 20px; /* Padding reducido */
+    border-top: 3px solid var(--oro-ladron);
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-lupin::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--oro-ladron), transparent);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px; /* Gap reducido */
+    margin-bottom: 30px; /* Margin reducido */
+}
+
+.footer-col h3, .footer-col h4 {
+    font-family: var(--fuente-titulo);
+    color: var(--oro-ladron);
+    margin-bottom: 15px; /* Margin reducido */
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Gap reducido */
+    margin-bottom: 15px; /* Margin reducido */
+}
+
+.footer-logo i {
+    font-size: 2.2rem; /* Tamaño ajustado */
+    color: var(--oro-ladron);
+}
+
+.footer-descripcion {
+    color: var(--papiro);
+    font-size: 1rem; /* Tamaño ajustado */
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Gap reducido */
+    margin-bottom: 12px; /* Margin reducido */
+    color: var(--papiro);
+    font-size: 1rem; /* Tamaño ajustado */
+}
+
+.footer-links li i {
+    color: var(--oro-ladron);
+}
+
+.footer-info p {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Gap reducido */
+    margin-bottom: 12px; /* Margin reducido */
+    color: var(--papiro);
+}
+
+.footer-info i {
+    color: var(--oro-ladron);
+    min-width: 20px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px; /* Padding reducido */
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    color: var(--papiro);
+    opacity: 0.7;
+    font-size: 0.9rem; /* Tamaño ajustado */
+}
+
+.footer-signature {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; /* Gap reducido */
+    margin-top: 12px; /* Margin reducido */
+    padding: 8px 20px; /* Padding reducido */
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 15px; /* Border-radius reducido */
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.footer-signature i {
+    color: var(--oro-ladron);
+}
+
+/* ===== BOTÓN SCROLL TOP ===== */
+.scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--oro-ladron);
+    color: var(--misterio-oscuro);
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+}
+
+.scroll-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* ELIMINADO: Efecto hover en botón scroll */
+/*
+.scroll-top:hover {
+    background: #FFD700;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+}
+*/
+
+.scroll-top:active {
+    transform: scale(0.95);
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(4, 99, 7, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 20px rgba(4, 99, 7, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(4, 99, 7, 0);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 992px) {
+    .titulo-principal {
+        font-size: 2.8rem;
+    }
+
+    .productos-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-header {
+        min-height: 50vh;
+    }
+
+    .titulo-principal {
+        font-size: 2.3rem;
+    }
+
+    .nav-inner {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .nav-inner::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-item {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 10px 18px;
+        font-size: 0.9rem;
+    }
+
+    .nav-item i {
+        font-size: 1rem;
+        margin-right: 5px;
+    }
+
+    .nav-indicator {
+        display: none;
+    }
+
+    .productos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .producto-footer {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+
+    .btn-pedir {
+        justify-content: center;
+    }
+
+    .testimonio-texto {
+        font-size: 1.1rem;
+    }
+
+    .seccion-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .seccion-icono {
+        width: 60px;
+        height: 60px;
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .titulo-principal {
+        font-size: 2rem;
+    }
+
+    .subtitulo-hero {
+        font-size: 1.1rem;
+    }
+
+    .producto-card {
+        margin: 0 10px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}

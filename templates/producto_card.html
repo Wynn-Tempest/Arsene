@@ -1,0 +1,41 @@
+<div class="producto-card" data-categoria="{{ producto.categoria|lower|replace(' ', '-') }}">
+    <div class="producto-imagen">
+        {% if producto.imagen %}
+        <img src="{{ url_for('static', filename='images/' + producto.imagen) }}"
+             alt="{{ producto.nombre }}"
+             onerror="this.src='{{ url_for('static', filename='images/default.jpg') }}'">
+        {% else %}
+        <img src="{{ url_for('static', filename='images/default.jpg') }}"
+             alt="{{ producto.nombre }}">
+        {% endif %}
+
+        {% if not producto.disponible %}
+        <div class="agotado">AGOTADO</div>
+        {% endif %}
+    </div>
+
+    <div class="producto-info">
+        <div class="producto-header">
+            <h3 class="producto-nombre">{{ producto.nombre }}</h3>
+            <span class="producto-precio">€{{ "%.2f"|format(producto.precio) }}</span>
+        </div>
+
+        <p class="producto-descripcion">{{ producto.descripcion }}</p>
+
+        <div class="producto-footer">
+            {% if producto.disponible %}
+            <button class="btn-pedir" data-id="{{ producto.id }}">
+                <i class="fas fa-shopping-cart"></i> Añadir al pedido
+            </button>
+            {% else %}
+            <button class="btn-pedir disabled" disabled>
+                <i class="fas fa-times-circle"></i> No disponible
+            </button>
+            {% endif %}
+
+            <div class="producto-categoria">
+                <i class="fas fa-tag"></i> {{ producto.categoria }}
+            </div>
+        </div>
+    </div>
+</div>
